@@ -48,16 +48,12 @@ String props are quoted (`variant="primary"`); variable props use brace expressi
 
 ## Debug Toolbar
 
-Include `{% include '@snippets/toolbar.twig' %}` in the base template as the
-last element in `<body>`, right before `</body>`. When enabled, the snippet
-renders the toolbar markup, marks it as `data-turbo-permanent`, and loads
-`assets/toolbar.js` for viewport updates and `Shift+G` toggling.
+The plugin no longer ships a debug toolbar. Use [dev-toolbar](https://github.com/lemmon/dev-toolbar) instead: the current breakpoint, the viewport size, and click-to-measure rulers. Load it in the base template in debug mode only:
 
-The toolbar is enabled when `tablo.twig.toolbar` is `true`, or follows the
-global `debug` option when unset.
-
-Rebuild the asset with an existing project-level esbuild installation:
-
-```sh
-node_modules/.bin/esbuild site/plugins/tablo-twig/src/toolbar.js --bundle --minify --target=es2022,chrome105,firefox104,safari16 --outfile=site/plugins/tablo-twig/assets/toolbar.js
+```twig
+{% if option('debug') %}
+<script type="module" src="https://cdn.jsdelivr.net/gh/lemmon/dev-toolbar@1/dev-toolbar.js"></script>
+{% endif %}
 ```
+
+Shift+G shows or hides it, Shift+M turns measuring on.
